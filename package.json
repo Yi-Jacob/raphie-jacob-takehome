@@ -1,0 +1,25 @@
+{
+  "name": "raphie-jacob-takehome",
+  "version": "1.0.0",
+  "description": "Cold outreach email generator for Raphie, aimed at iGaming and sports betting companies.",
+  "type": "module",
+  "main": "src/cli.js",
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "cli",
+    "outreach",
+    "igaming",
+    "openai"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "openai": "^7.65.0"
+  }
+}
