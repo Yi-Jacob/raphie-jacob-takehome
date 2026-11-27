@@ -4,6 +4,9 @@
 
 const MASK = '\u0001';
 
+// etc. can end a sentence, so it stays conditional. e.g., i.e. and
+// multi-letter initialisms are almost always continuations, so they are always
+// masked, including before a capitalized word such as "U.S. Open".
 const CONDITIONAL_ABBREVIATIONS = [
   // Keep these non-capturing: the replace callbacks read the offset argument.
   /\b(?:etc|vs|approx|cf|al|fig|no)\./gi,
@@ -307,7 +310,7 @@ export function validateEmail(email, options = {}) {
   }
 
   const askRe =
-    /\b(call|chat|talk|conversation|connect|meeting|demo|walkthrough|intro|introduction|discussion|speak|15[- ]minutes?|15[- ]min|quick call|hop on)\b/i;
+    /\b(call|chat|talk|conversation|meeting|demo|walkthrough|intro|introduction|discussion|speak|15[- ]minutes?|15[- ]min|quick call|hop on)\b/i;
   if (!askRe.test(text)) {
     violations.push('no call or meeting ask found');
   }
