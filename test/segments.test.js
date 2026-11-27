@@ -151,6 +151,48 @@ test('MEDIUM helper-derived segments with vague descriptions get no pain-point l
   assert.match(esports, /No specific pain point is confirmed/);
   assert.ok(!esports.includes('skin, crypto'));
   assert.ok(!esports.includes('age and region restrictions'));
+
+  // "with" must not confirm "withdraw"; short prefixes must not confirm stems.
+  const operator = getSegmentBrief('operator', { description, tier: 'MEDIUM' });
+  assert.match(operator, /No specific pain point is confirmed/);
+  assert.ok(!operator.includes('withdrawals and payout queues'));
+});
+
+test('MEDIUM confirmation ignores short prefix false positives', () => {
+  assert.match(
+    getSegmentBrief('esports', {
+      description: 'Our agents handle chat.',
+      tier: 'MEDIUM',
+    }),
+    /No specific pain point is confirmed/,
+  );
+  assert.match(
+    getSegmentBrief('payments', {
+      description: 'We set our own SLAs for support.',
+      tier: 'MEDIUM',
+    }),
+    /No specific pain point is confirmed/,
+  );
+  assert.match(
+    getSegmentBrief('b2b', {
+      description: 'An incidentally mentioned platform.',
+      tier: 'MEDIUM',
+    }),
+    /No specific pain point is confirmed/,
+  );
+  assert.match(
+    getSegmentBrief('operator', {
+      description: 'Finally we hired support.',
+      tier: 'MEDIUM',
+    }),
+    /No specific pain point is confirmed/,
+  );
+
+  const withdrawals = getSegmentBrief('operator', {
+    description: 'High withdrawal volume and payout queues.',
+    tier: 'MEDIUM',
+  });
+  assert.match(withdrawals, /withdrawals and payout queues/);
 });
 
 test('HIGH briefs keep the full pain-point list', () => {

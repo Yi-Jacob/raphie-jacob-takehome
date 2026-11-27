@@ -338,7 +338,7 @@ stdout is reserved for the email. Helper success, confidence tier, segment sourc
 npm test
 ```
 
-The suite uses `node:test` and makes no network calls. It currently has 79 tests and covers:
+The suite uses `node:test` and makes no network calls. It currently has 83 tests and covers:
 
 - every validation rule with passing and failing cases
 - guarantee and compliance-claim guards
@@ -347,7 +347,8 @@ The suite uses `node:test` and makes no network calls. It currently has 79 tests
 - confidence tiering
 - prompt contents for all three tiers
 - segment inference for every segment, including esports, explicit description conflicts and ambiguous ties
-- MEDIUM and LOW segment pain-point filtering
+- MEDIUM and LOW segment pain-point filtering, including short-prefix false positives
+- call-ask checks that ignore company-name tokens such as "Demo"
 - LOW-tier prompts containing no helper facts
 - esports prompts containing esports pain points
 - the helper client with mocked fetch (503, network error, timeout, bad shape, non-retryable 4xx)

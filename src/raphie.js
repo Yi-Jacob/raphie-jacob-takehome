@@ -20,7 +20,7 @@ export const PRODUCT_FACTS = Object.freeze({
     'keeps human approval and escalation paths for higher-risk cases',
     'preserves an audit trail for sensitive decisions',
     'helps teams handle big-event and match-day volume spikes',
-    'helps reduce handle time, repeat tickets and resolution time',
+    'automates repetitive ticket handling so agents can focus on higher-risk cases',
   ],
   doesNotClaim: [
     'named customers, logos or case studies',

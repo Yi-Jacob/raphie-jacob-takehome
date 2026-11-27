@@ -206,6 +206,34 @@ function normalizeForMatch(value) {
 }
 
 /**
+ * Body text used for the call/meeting ask check.
+ *
+ * Uses sentence-split body only (no greeting/sign-off) and strips the
+ * recipient and company names so brand tokens like "Demo" or "Chat" cannot
+ * satisfy the ask on their own.
+ *
+ * @param {string} email
+ * @param {string} recipientName
+ * @param {string} companyName
+ * @returns {string}
+ */
+function textForCallAsk(email, recipientName, companyName) {
+  let text = splitSentences(email).join(' ');
+
+  for (const phrase of [companyName, recipientName]) {
+    const trimmed = String(phrase ?? '').trim();
+    if (!trimmed) continue;
+    const pattern = trimmed
+      .split(/\s+/)
+      .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('\\s+');
+    text = text.replace(new RegExp(pattern, 'gi'), ' ');
+  }
+
+  return text;
+}
+
+/**
  * Extract the subject line, if any.
  *
  * @param {string} email
@@ -309,9 +337,11 @@ export function validateEmail(email, options = {}) {
     }
   }
 
+  // Check body sentences only, with recipient/company names stripped, so a
+  // company like "Demo Sports" cannot satisfy the meeting ask by itself.
   const askRe =
     /\b(call|chat|talk|conversation|meeting|demo|walkthrough|intro|introduction|discussion|speak|15[- ]minutes?|15[- ]min|quick call|hop on)\b/i;
-  if (!askRe.test(text)) {
+  if (!askRe.test(textForCallAsk(text, recipientName, companyName))) {
     violations.push('no call or meeting ask found');
   }
 

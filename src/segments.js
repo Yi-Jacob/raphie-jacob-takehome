@@ -40,7 +40,7 @@ export const SEGMENTS = {
       },
       {
         text: 'big-event spikes on game days, finals and tournaments',
-        keywords: ['spike', 'game day', 'final', 'tournament'],
+        keywords: ['spike', 'game day', 'finals', 'tournament'],
       },
     ],
   },
@@ -377,6 +377,25 @@ function words(text) {
 }
 
 /**
+ * Match one keyword token to one description token.
+ *
+ * Exact matches always count. Longer description forms of a stem also count
+ * when the stem is at least 4 characters and the extra suffix is short
+ * (withdrawals → withdraw, tickets → ticket). Short description tokens must
+ * not confirm a longer keyword (with → withdraw, set → settlement, age → agent).
+ *
+ * @param {string} descriptionWord
+ * @param {string} keywordWord
+ * @returns {boolean}
+ */
+function tokenMatches(descriptionWord, keywordWord) {
+  if (descriptionWord === keywordWord) return true;
+  if (keywordWord.length < 4) return false;
+  if (!descriptionWord.startsWith(keywordWord)) return false;
+  return descriptionWord.length - keywordWord.length <= 3;
+}
+
+/**
  * @param {string} description
  * @param {string[]} keywords
  * @returns {boolean}
@@ -390,12 +409,7 @@ function painPointMatches(description, keywords) {
     if (keywordWords.length === 0) return false;
 
     return keywordWords.every((keywordWord) =>
-      descriptionWords.some(
-        (word) =>
-          word === keywordWord ||
-          word.startsWith(keywordWord) ||
-          (word.length >= 3 && keywordWord.startsWith(word)),
-      ),
+      descriptionWords.some((word) => tokenMatches(word, keywordWord)),
     );
   });
 }

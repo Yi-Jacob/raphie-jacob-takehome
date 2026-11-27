@@ -128,6 +128,42 @@ test('accepts a soft talk ask', () => {
   assert.deepEqual(validate(email), []);
 });
 
+test('accepts a soft talk ask with a question mark', () => {
+  const email = COMPLIANT.replace(
+    'Would you be open to a quick 15-minute call next week?',
+    'Let us talk next week?',
+  );
+  assert.deepEqual(validate(email), []);
+});
+
+test('rejects bare connect as a call ask', () => {
+  const email = COMPLIANT.replace(
+    'Would you be open to a quick 15-minute call next week?',
+    "Let's connect next week.",
+  );
+  assert.ok(has(validate(email), 'call or meeting ask'));
+});
+
+test('company names like Demo do not satisfy the call ask', () => {
+  const email = `Hi Jane,
+
+We help Demo Sports automate support workflows for common questions.
+
+Thanks for reading.
+
+Best,
+Raphie`;
+  assert.ok(
+    has(
+      validateEmail(email, {
+        recipientName: 'Jane Doe',
+        companyName: 'Demo Sports',
+      }),
+      'call or meeting ask',
+    ),
+  );
+});
+
 test('matches the company name case-insensitively with flexible whitespace', () => {
   const email = COMPLIANT.replace('Riverline Sportsbook', 'riverline   sportsbook');
   assert.deepEqual(validate(email), []);
